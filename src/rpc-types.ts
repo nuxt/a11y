@@ -1,5 +1,5 @@
-import type { A11yViolation } from './runtime/types'
-import type { ModuleOptions } from './module'
+import type { A11yViolation } from './runtime/types.ts'
+import type { ModuleOptions } from './module.ts'
 
 export interface ViolationsPayload {
   violations: A11yViolation[]

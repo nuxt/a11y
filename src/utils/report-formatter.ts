@@ -1,4 +1,4 @@
-import type { A11yViolation } from '../runtime/types'
+import type { A11yViolation } from '../runtime/types.ts'
 
 export interface ReportStats {
   totalViolations: number

@@ -19,36 +19,38 @@
   "type": "module",
   "exports": {
     ".": {
-      "types": "./dist/types.d.mts",
-      "import": "./dist/module.mjs"
+      "types": "./.nuxt/module-builder/types.d.mts",
+      "import": "./src/module.ts"
     }
   },
-  "main": "./dist/module.mjs",
-  "typesVersions": {
-    "*": {
-      ".": [
-        "./dist/types.d.mts"
-      ]
-    }
-  },
+  "main": "./src/module.ts",
   "files": [
     "dist"
   ],
+  "publishConfig": {
+    "exports": {
+      ".": {
+        "types": "./dist/types.d.mts",
+        "import": "./dist/module.mjs"
+      }
+    },
+    "main": "./dist/module.mjs"
+  },
   "scripts": {
-    "build": "nuxt-module-build build --stub && nuxt-module-build prepare && nuxt-module-build build && pnpm run client:build",
+    "build": "pnpm run prepack",
     "client:build": "nuxt generate client",
-    "client:dev": "nuxt dev client --port 3030",
+    "client:dev": "nuxt-module-build prepare && nuxt dev client --port 3030",
     "dev": "pnpm run play:dev",
     "dev:v5": "pnpm run play:dev:v5",
-    "prepack": "pnpm run build",
-    "dev:prepare": "nuxt-module-build build --stub && nuxt-module-build prepare && nuxt prepare client && nuxt prepare playground && pnpm --dir playground-v5 exec nuxt prepare && pnpm --dir test/fixtures/nuxt-v5 exec nuxt prepare",
-    "play:dev": "nuxt dev playground",
+    "prepack": "nuxt-module-build prepare && tsdown && pnpm run client:build",
+    "dev:prepare": "nuxt-module-build prepare && nuxt prepare client && nuxt prepare playground && pnpm --dir playground-v5 exec nuxt prepare && pnpm --dir test/fixtures/nuxt-v5 exec nuxt prepare",
+    "play:dev": "nuxt-module-build prepare && nuxt dev playground",
     "play:dev:v5": "pnpm --dir playground-v5 run dev",
     "play:prod": "pnpm run build && nuxt dev playground",
     "release": "pnpm run lint && pnpm run test && pnpm run prepack && changelogen --release && pnpm publish && git push --follow-tags",
     "lint": "eslint .",
     "test": "vitest run",
-    "test:types": "vue-tsc --noEmit && cd playground && vue-tsc -b --noEmit && cd ../client && vue-tsc -b --noEmit",
+    "test:types": "vue-tsc -b --noEmit && cd playground && vue-tsc -b --noEmit && cd ../client && vue-tsc -b --noEmit",
     "test:watch": "vitest watch"
   },
   "dependencies": {
@@ -62,7 +64,7 @@
     "@iconify-json/carbon": "^1.2.28",
     "@nuxt/devtools": "^4.2.0",
     "@nuxt/eslint-config": "1.17.0",
-    "@nuxt/module-builder": "1.0.3",
+    "@nuxt/module-builder": "2.0.0-alpha.2",
     "@nuxt/schema": "4.7.1",
     "@nuxt/test-utils": "4.3.3",
     "@types/node": "26.6.6",
@@ -74,6 +76,7 @@
     "nuxt": "4.7.1",
     "pkg-pr-new": "0.0.91",
     "playwright-core": "1.64.0",
+    "tsdown": "0.23.8",
     "typescript": "~6.0.3",
     "vite": "8.3.4",
     "vitest": "5.0.3",
