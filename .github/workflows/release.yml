@@ -26,7 +26,7 @@ jobs:
         with:
           runtime: node@latest
 
-      - name: 🚧 Build (stub)
+      - name: 🚧 Prepare
         run: pnpm dev:prepare
 
       - name: 🛠 Build project

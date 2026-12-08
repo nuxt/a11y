@@ -1,6 +1,6 @@
 import { parseHTML } from 'linkedom'
 import type axeCore from 'axe-core'
-import type { A11yViolation, A11yViolationNode } from '../runtime/types'
+import type { A11yViolation, A11yViolationNode } from '../runtime/types.ts'
 
 export interface AxeServerOptions {
   axeOptions?: axeCore.Spec
