@@ -31,7 +31,7 @@ jobs:
       - name: 📦 Install dependencies
         run: pnpm install --no-runtime
 
-      - name: 🚧 Build (stub)
+      - name: 🚧 Prepare
         run: pnpm dev:prepare
 
       - name: 📦 release pkg.pr.new

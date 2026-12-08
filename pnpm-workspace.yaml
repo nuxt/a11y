@@ -12,9 +12,13 @@ allowBuilds:
   esbuild: false
   unrs-resolver: false
 
+verifyDepsBeforeRun: install
+
 minimumReleaseAgeExclude:
   - nuxt
   - nuxt-nightly
   - '@nuxt/*'
   - vue
   - '@vue/*'
+
+minimumReleaseAgeExcludePrune: true

@@ -2,9 +2,9 @@ import { writeFile, mkdir } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { addPlugin, defineNuxtModule, createResolver, extendViteConfig, useLogger } from '@nuxt/kit'
 import type { Spec as AxeOptions, RunOptions as AxeRunOptions } from 'axe-core'
-import type { A11yViolation } from './runtime/types'
-import { formatMarkdownReport, formatConsoleSummary } from './utils/report-formatter'
-import { setupDevToolsUI } from './devtools'
+import type { A11yViolation } from './runtime/types.ts'
+import { formatMarkdownReport, formatConsoleSummary } from './utils/report-formatter.ts'
+import { setupDevToolsUI } from './devtools.ts'
 
 const logger = useLogger('a11y')
 
@@ -67,7 +67,7 @@ export default defineNuxtModule<ModuleOptions>({
       let scannedRoutes = 0
 
       nuxt.hook('nitro:init', async (nitro) => {
-        const { runAxeOnHtml } = await import('./utils/axe-server')
+        const { runAxeOnHtml } = await import('./utils/axe-server.ts')
         nitro.hooks.hook('prerender:generate', async (route) => {
           if (!route.contents || !route.fileName?.endsWith('.html'))
             return
