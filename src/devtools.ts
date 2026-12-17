@@ -4,9 +4,9 @@ import type { Nuxt } from 'nuxt/schema'
 import type { BirpcGroup } from 'birpc'
 import { addVitePlugin, useNuxt } from '@nuxt/kit'
 import { addCustomTab, extendServerRpc, onDevToolsInitialized } from '@nuxt/devtools-kit'
-import type { ClientFunctions, ServerFunctions } from './rpc-types'
-import type { ModuleOptions } from './module'
-import { useViteWebSocket } from './util'
+import type { ClientFunctions, ServerFunctions } from './rpc-types.ts'
+import type { ModuleOptions } from './module.ts'
+import { useViteWebSocket } from './util.ts'
 
 const DEVTOOLS_UI_ROUTE = '/__nuxt-a11y-client'
 const DEVTOOLS_UI_LOCAL_PORT = 3030
