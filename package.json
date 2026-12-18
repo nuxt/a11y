@@ -54,7 +54,7 @@
     "test:watch": "vitest watch"
   },
   "dependencies": {
-    "@nuxt/devtools-kit": "^3.4.4",
+    "@nuxt/devtools-kit": "^4.3.0",
     "@nuxt/kit": "^4.7.1",
     "axe-core": "^4.14.1",
     "linkedom": "^0.18.15",
