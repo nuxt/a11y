@@ -8,7 +8,6 @@ overrides:
   "@nuxt/a11y": "workspace:*"
 
 allowBuilds:
-  "@parcel/watcher": false
   esbuild: false
   unrs-resolver: false
 
@@ -16,9 +15,10 @@ verifyDepsBeforeRun: install
 
 minimumReleaseAgeExclude:
   - nuxt
-  - nuxt-nightly
   - '@nuxt/*'
   - vue
   - '@vue/*'
+  - nitro@3.0.261221-rc
+  - env-runner@0.3.13
 
 minimumReleaseAgeExcludePrune: true
